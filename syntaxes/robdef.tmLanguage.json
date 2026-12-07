@@ -1,51 +1,655 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "Robot Raconteur Service Definition",
+	"scopeName": "source.robdef",
 	"patterns": [
 		{
-			"include": "#keywords"
-		},
-		{
-			"include": "#strings"
-		},
-		{
 			"include": "#comments"
+		},
+		{
+			"include": "#line-continuation"
+		},
+		{
+			"include": "#service"
+		},
+		{
+			"include": "#stdver"
+		},
+		{
+			"include": "#option"
+		},
+		{
+			"include": "#import"
+		},
+		{
+			"include": "#using"
+		},
+		{
+			"include": "#exception"
+		},
+		{
+			"include": "#enum"
+		},
+		{
+			"include": "#block-start"
+		},
+		{
+			"include": "#block-end"
+		},
+		{
+			"include": "#implements"
+		},
+		{
+			"include": "#constant"
+		},
+		{
+			"include": "#member-function"
+		},
+		{
+			"include": "#member-event"
+		},
+		{
+			"include": "#member-objref"
+		},
+		{
+			"include": "#member"
+		},
+		{
+			"include": "#member-keyword"
+		},
+		{
+			"include": "#expression"
 		}
 	],
 	"repository": {
-		"keywords": {
-			"patterns": [{
-				"name": "keyword.control.robdef",
-				"match": "\\b(object|end|option|service|struct|import|implements|field|property|function|event|objref|pipe|callback|wire|memory|exception|using|constant|enum|pod|namedarray|stdver)\\b"
-			},		
-			{
-				"name": "keyword.outher.robdef",
-				"match": "\\b(void|int8|uint8|int16|uint16|int32|uint32|int64|uint64|single|double|string|varvalue|varobject)\\b"
-			}
-		]
-			
-		},
 		"comments": {
+			"comment": "Comments must occupy the entire line. '##' introduces a docstring.",
 			"patterns": [
 				{
-				"name": "comment.line.pound.robdef",
-				"begin": "#",
-				"end": "\n"
-
+					"name": "comment.line.documentation.robdef",
+					"match": "^[ \\t]*(##).*$",
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.comment.robdef"
+						}
+					}
+				},
+				{
+					"name": "comment.line.number-sign.robdef",
+					"match": "^[ \\t]*(#).*$",
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.comment.robdef"
+						}
+					}
+				}
+			]
+		},
+		"line-continuation": {
+			"name": "punctuation.separator.continuation.robdef",
+			"match": "\\\\[ \\t]*$"
+		},
+		"service": {
+			"match": "^[ \\t]*(service)[ \\t]+([a-zA-Z][\\w.]*)",
+			"captures": {
+				"1": {
+					"name": "keyword.other.service.robdef"
+				},
+				"2": {
+					"name": "entity.name.namespace.robdef"
+				}
+			}
+		},
+		"stdver": {
+			"match": "^[ \\t]*(stdver)[ \\t]+(\\d+(?:\\.\\d+)*)",
+			"captures": {
+				"1": {
+					"name": "keyword.other.stdver.robdef"
+				},
+				"2": {
+					"name": "constant.numeric.version.robdef"
+				}
+			}
+		},
+		"option": {
+			"match": "^[ \\t]*(option)\\b(?:[ \\t]+(version)[ \\t]+(\\d+(?:\\.\\d+)*))?",
+			"captures": {
+				"1": {
+					"name": "keyword.other.option.robdef"
+				},
+				"2": {
+					"name": "keyword.other.version.robdef"
+				},
+				"3": {
+					"name": "constant.numeric.version.robdef"
+				}
+			}
+		},
+		"import": {
+			"match": "^[ \\t]*(import)[ \\t]+([a-zA-Z][\\w.]*)",
+			"captures": {
+				"1": {
+					"name": "keyword.control.import.robdef"
+				},
+				"2": {
+					"name": "entity.name.namespace.robdef"
+				}
+			}
+		},
+		"using": {
+			"match": "^[ \\t]*(using)[ \\t]+([a-zA-Z][\\w.]*)(?:[ \\t]+(as)[ \\t]+([a-zA-Z]\\w*))?",
+			"captures": {
+				"1": {
+					"name": "keyword.control.import.robdef"
+				},
+				"2": {
+					"name": "entity.name.type.robdef"
+				},
+				"3": {
+					"name": "keyword.control.as.robdef"
+				},
+				"4": {
+					"name": "entity.name.type.alias.robdef"
+				}
+			}
+		},
+		"exception": {
+			"match": "^[ \\t]*(exception)[ \\t]+([a-zA-Z]\\w*)",
+			"captures": {
+				"1": {
+					"name": "storage.type.exception.robdef"
+				},
+				"2": {
+					"name": "entity.name.type.exception.robdef"
+				}
+			}
+		},
+		"enum": {
+			"begin": "^[ \\t]*(enum)[ \\t]+([a-zA-Z]\\w*)",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.enum.robdef"
+				},
+				"2": {
+					"name": "entity.name.type.enum.robdef"
+				}
+			},
+			"end": "^[ \\t]*(end)\\b(?:[ \\t]+(enum)\\b)?",
+			"endCaptures": {
+				"1": {
+					"name": "storage.type.end.robdef"
+				},
+				"2": {
+					"name": "storage.type.enum.robdef"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#comments"
+				},
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"name": "keyword.operator.assignment.robdef",
+					"match": "="
+				},
+				{
+					"name": "punctuation.separator.comma.robdef",
+					"match": ","
+				},
+				{
+					"name": "variable.other.enummember.robdef",
+					"match": "\\b[a-zA-Z]\\w*\\b"
+				}
+			]
+		},
+		"block-start": {
+			"match": "^[ \\t]*(struct|pod|namedarray|object)[ \\t]+([a-zA-Z]\\w*)",
+			"captures": {
+				"1": {
+					"name": "storage.type.robdef"
+				},
+				"2": {
+					"name": "entity.name.type.robdef"
+				}
+			}
+		},
+		"block-end": {
+			"match": "^[ \\t]*(end)\\b(?:[ \\t]+(struct|pod|namedarray|object|enum)\\b)?",
+			"captures": {
+				"1": {
+					"name": "storage.type.end.robdef"
+				},
+				"2": {
+					"name": "storage.type.robdef"
+				}
+			}
+		},
+		"implements": {
+			"match": "^[ \\t]*(implements)[ \\t]+([a-zA-Z][\\w.]*)",
+			"captures": {
+				"1": {
+					"name": "storage.modifier.implements.robdef"
+				},
+				"2": {
+					"name": "entity.other.inherited-class.robdef"
+				}
+			}
+		},
+		"constant": {
+			"begin": "^[ \\t]*(constant)[ \\t]+",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.constant.robdef"
+				}
+			},
+			"end": "$",
+			"patterns": [
+				{
+					"comment": "Constant type and name",
+					"match": "\\G((?:[a-zA-Z][\\w.]*)(?:\\[[0-9,*\\-]*\\])?(?:\\{\\w{1,16}\\})?)[ \\t]+([a-zA-Z]\\w*)",
+					"captures": {
+						"1": {
+							"patterns": [
+								{
+									"include": "#type"
+								}
+							]
+						},
+						"2": {
+							"name": "variable.other.constant.robdef"
+						}
+					}
+				},
+				{
+					"include": "#strings"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"comment": "Struct constant field: {field1: other_const}",
+					"match": "\\b([a-zA-Z]\\w*)[ \\t]*(:)[ \\t]*([a-zA-Z]\\w*)\\b",
+					"captures": {
+						"1": {
+							"name": "variable.other.property.robdef"
+						},
+						"2": {
+							"name": "punctuation.separator.key-value.robdef"
+						},
+						"3": {
+							"name": "variable.other.constant.robdef"
+						}
+					}
+				},
+				{
+					"include": "#punctuation"
+				}
+			]
+		},
+		"member-function": {
+			"comment": "function/callback <type> <name>(<params>)",
+			"begin": "^[ \\t]*(function|callback)[ \\t]+((?:[a-zA-Z][\\w.]*)(?:\\[[0-9,*\\-]*\\])?(?:\\{\\w{1,16}\\})?)[ \\t]+([a-zA-Z]\\w*)",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.robdef"
+				},
+				"2": {
+					"patterns": [
+						{
+							"include": "#type"
+						}
+					]
+				},
+				"3": {
+					"name": "entity.name.function.robdef"
+				}
+			},
+			"end": "$",
+			"patterns": [
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"include": "#parameters"
+				},
+				{
+					"include": "#modifiers"
+				}
+			]
+		},
+		"member-event": {
+			"comment": "event <name>(<params>)",
+			"begin": "^[ \\t]*(event)[ \\t]+([a-zA-Z]\\w*)",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.event.robdef"
+				},
+				"2": {
+					"name": "entity.name.function.event.robdef"
+				}
+			},
+			"end": "$",
+			"patterns": [
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"include": "#parameters"
+				},
+				{
+					"include": "#modifiers"
+				}
+			]
+		},
+		"member-objref": {
+			"comment": "objref <type> <name>",
+			"begin": "^[ \\t]*(objref)[ \\t]+((?:[a-zA-Z][\\w.]*)(?:\\[[0-9,*\\-]*\\])?(?:\\{\\w{1,16}\\})?)[ \\t]+([a-zA-Z]\\w*)",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.objref.robdef"
+				},
+				"2": {
+					"patterns": [
+						{
+							"include": "#type"
+						}
+					]
+				},
+				"3": {
+					"name": "variable.other.member.robdef"
+				}
+			},
+			"end": "$",
+			"patterns": [
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"include": "#modifiers"
+				}
+			]
+		},
+		"member": {
+			"comment": "field/property/pipe/wire/memory <type> <name>",
+			"begin": "^[ \\t]*(field|property|pipe|wire|memory)[ \\t]+((?:[a-zA-Z][\\w.]*)(?:\\[[0-9,*\\-]*\\])?(?:\\{\\w{1,16}\\})?)[ \\t]+([a-zA-Z]\\w*)",
+			"beginCaptures": {
+				"1": {
+					"name": "storage.type.robdef"
+				},
+				"2": {
+					"patterns": [
+						{
+							"include": "#type"
+						}
+					]
+				},
+				"3": {
+					"name": "variable.other.member.robdef"
+				}
+			},
+			"end": "$",
+			"patterns": [
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"include": "#modifiers"
+				}
+			]
+		},
+		"member-keyword": {
+			"comment": "Fallback for members split across lines with a line continuation",
+			"match": "^[ \\t]*(field|property|function|event|objref|pipe|callback|wire|memory)\\b",
+			"captures": {
+				"1": {
+					"name": "storage.type.robdef"
+				}
+			}
+		},
+		"parameters": {
+			"begin": "\\(",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.definition.parameters.begin.robdef"
+				}
+			},
+			"end": "\\)|$",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.parameters.end.robdef"
+				}
+			},
+			"patterns": [
+				{
+					"match": "((?:[a-zA-Z][\\w.]*)(?:\\[[0-9,*\\-]*\\])?(?:\\{\\w{1,16}\\})?)[ \\t]+([a-zA-Z]\\w*)",
+					"captures": {
+						"1": {
+							"patterns": [
+								{
+									"include": "#type"
+								}
+							]
+						},
+						"2": {
+							"name": "variable.parameter.robdef"
+						}
+					}
+				},
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"name": "punctuation.separator.parameter.robdef",
+					"match": ","
+				}
+			]
+		},
+		"modifiers": {
+			"comment": "Member modifiers, e.g. [readonly,nolock] or [unknown_3(23, 45.8e-5, name)]",
+			"begin": "\\[",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.definition.modifiers.begin.robdef"
+				}
+			},
+			"end": "\\]|$",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.modifiers.end.robdef"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#modifier-content"
+				}
+			]
+		},
+		"type": {
+			"comment": "A type reference with optional array and container suffixes, e.g. double[3,3]{list}",
+			"patterns": [
+				{
+					"name": "storage.type.primitive.robdef",
+					"match": "\\b(void|int8|uint8|int16|uint16|int32|uint32|int64|uint64|single|double|csingle|cdouble|bool|string|varvalue|varobject)\\b"
+				},
+				{
+					"match": "(\\{)(list|generator|int32|string)(\\})",
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.container.begin.robdef"
+						},
+						"2": {
+							"name": "storage.modifier.container.robdef"
+						},
+						"3": {
+							"name": "punctuation.definition.container.end.robdef"
+						}
+					}
+				},
+				{
+					"begin": "\\[",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.array.begin.robdef"
+						}
+					},
+					"end": "\\]",
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.array.end.robdef"
+						}
+					},
+					"patterns": [
+						{
+							"name": "constant.numeric.integer.robdef",
+							"match": "\\d+"
+						},
+						{
+							"name": "keyword.operator.array.robdef",
+							"match": "[*\\-]"
+						},
+						{
+							"name": "punctuation.separator.comma.robdef",
+							"match": ","
+						}
+					]
+				},
+				{
+					"name": "entity.name.type.robdef",
+					"match": "\\b[a-zA-Z][\\w.]*\\b"
 				}
 			]
 		},
 		"strings": {
 			"name": "string.quoted.double.robdef",
 			"begin": "\"",
-			"end": "\"",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.begin.robdef"
+				}
+			},
+			"end": "(\")|$",
+			"endCaptures": {
+				"1": {
+					"name": "punctuation.definition.string.end.robdef"
+				}
+			},
 			"patterns": [
 				{
 					"name": "constant.character.escape.robdef",
+					"match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9a-fA-F]{4})"
+				},
+				{
+					"name": "invalid.illegal.unknown-escape.robdef",
 					"match": "\\\\."
 				}
 			]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.hex.robdef",
+					"match": "(?<![\\w.])[+\\-]?0[xX][0-9a-fA-F]+\\b"
+				},
+				{
+					"name": "constant.numeric.float.robdef",
+					"match": "(?<![\\w.])[+\\-]?(?:(?:0|[1-9]\\d*)(?:\\.\\d*(?:[eE][+\\-]?\\d+)?|[eE][+\\-]?\\d+)|\\.\\d+(?:[eE][+\\-]?\\d+)?)(?![\\w.])"
+				},
+				{
+					"name": "constant.numeric.integer.robdef",
+					"match": "(?<![\\w.])[+\\-]?(?:0|[1-9]\\d*)(?![\\w.])"
+				}
+			]
+		},
+		"punctuation": {
+			"patterns": [
+				{
+					"name": "punctuation.separator.comma.robdef",
+					"match": ","
+				},
+				{
+					"name": "punctuation.section.braces.begin.robdef",
+					"match": "\\{"
+				},
+				{
+					"name": "punctuation.section.braces.end.robdef",
+					"match": "\\}"
+				},
+				{
+					"name": "punctuation.section.parens.begin.robdef",
+					"match": "\\("
+				},
+				{
+					"name": "punctuation.section.parens.end.robdef",
+					"match": "\\)"
+				},
+				{
+					"name": "punctuation.separator.key-value.robdef",
+					"match": ":"
+				}
+			]
+		},
+		"expression": {
+			"comment": "Fallback highlighting for continuation lines and anything not matched above",
+			"patterns": [
+				{
+					"include": "#strings"
+				},
+				{
+					"include": "#modifiers-trailing"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"include": "#type"
+				}
+			]
+		},
+		"modifiers-trailing": {
+			"comment": "Modifier list on a continuation line, e.g. '    pokewire [writeonly]'",
+			"begin": "(?<=[ \\t)])\\[",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.definition.modifiers.begin.robdef"
+				}
+			},
+			"end": "\\]|$",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.modifiers.end.robdef"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#modifier-content"
+				}
+			]
+		},
+		"modifier-content": {
+			"patterns": [
+				{
+					"name": "storage.modifier.robdef",
+					"match": "\\b(readonly|writeonly|urgent|perclient|nolock|nolockread|unreliable)\\b"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"name": "entity.other.attribute-name.robdef",
+					"match": "\\b[a-zA-Z]\\w*\\b"
+				},
+				{
+					"include": "#line-continuation"
+				},
+				{
+					"include": "#punctuation"
+				}
+			]
 		}
-	},
-	"scopeName": "source.robdef"
+	}
 }
